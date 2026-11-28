@@ -115,7 +115,10 @@ export default function NetworkIntelligence() {
             <label className="network-toggle"><input type="checkbox" checked={showLanding} onChange={(e) => setShowLanding(e.target.checked)} /> Landing areas</label>
           </div>
           <MapContainer key={scope} center={center} zoom={zoom} minZoom={2} maxZoom={7} worldCopyJump className={`network-map ${scope === "global" ? "network-map-global" : ""}`}>
-            <TileLayer attribution='&copy; OpenStreetMap &copy; CARTO' url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
+            <TileLayer
+              attribution='&copy; OpenStreetMap &copy; CARTO'
+              url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${import.meta.env.VITE_CARTO_API_KEY}`}
+           />
             {showLinks && visibleLinks.map(([a,b,label,kind], i) => {
               const start = NODES.find((n) => n.id === a), end = NODES.find((n) => n.id === b);
               return <Polyline key={label} positions={[[start.lat,start.lon],[end.lat,end.lon]]}
@@ -125,7 +128,7 @@ export default function NetworkIntelligence() {
             })}
             {visibleNodes.map((node) => {
               const landing = node.kind.includes("Cable landing");
-              const status = STATUS[DEMO_STATUS[NODES.indexOf(node)]];
+              const status = STATUS[DEMO_STATUS[NODES.indexOf(node) % DEMO_STATUS.length]] || STATUS.healthy;
               return <CircleMarker key={node.id} center={[node.lat,node.lon]} radius={selected === node.id ? 9 : landing ? 6.5 : 5.5}
                 pathOptions={{ color: selected === node.id ? "#ffffff" : status.color, weight: selected === node.id ? 2.5 : 1.5,
                   fillColor: landing ? "#d8a85c" : isIndiaNode && node.id === "mumbai" ? "#52d1b2" : status.color, fillOpacity: 0.95 }}
