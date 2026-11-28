@@ -7,15 +7,15 @@ const NODES = [
   { id: "kochi", name: "Kochi", region: "Kerala", kind: "Cable landing area", lat: 9.931, lon: 76.267, note: "Recognised submarine cable landing city.", basis: "TRAI recommendations" },
   { id: "tuticorin", name: "Thoothukudi (Tuticorin)", region: "Tamil Nadu", kind: "Cable landing area", lat: 8.764, lon: 78.134, note: "Recognised submarine cable landing city.", basis: "TRAI recommendations" },
   { id: "thiruvananthapuram", name: "Thiruvananthapuram", region: "Kerala", kind: "Cable landing area", lat: 8.524, lon: 76.936, note: "Recognised submarine cable landing city.", basis: "TRAI recommendations" },
-  { id: "delhi", name: "Delhi NCR", region: "Delhi", kind: "Internet exchange + backbone hub", lat: 28.614, lon: 77.209, note: "NIXI exchange presence and major national network interconnection market.", basis: "NIXI / Parliament annexure" },
-  { id: "bengaluru", name: "Bengaluru", region: "Karnataka", kind: "Data centre + internet exchange", lat: 12.972, lon: 77.595, note: "Major data-centre market and internet exchange location.", basis: "PIB / MeitY, 18 Mar 2026; NIXI" },
-  { id: "hyderabad", name: "Hyderabad", region: "Telangana", kind: "Internet exchange + backbone hub", lat: 17.385, lon: 78.487, note: "NIXI exchange presence and growing data-centre ecosystem.", basis: "NIXI / Parliament annexure" },
-  { id: "kolkata", name: "Kolkata", region: "West Bengal", kind: "Internet exchange + backbone hub", lat: 22.572, lon: 88.364, note: "NIXI exchange presence and eastern regional interconnection hub.", basis: "NIXI / Parliament annexure" },
+  { id: "delhi", name: "Delhi NCR", region: "Delhi", kind: "Data centre + backbone hub", lat: 28.614, lon: 77.209, note: "Major data-centre market; the Government also operates National Data Centre infrastructure in Delhi.", basis: "PIB / MeitY, 18 Mar 2026" },
+  { id: "bengaluru", name: "Bengaluru", region: "Karnataka", kind: "Data centre market", lat: 12.972, lon: 77.595, note: "Major data-centre market identified in the Government of India release.", basis: "PIB / MeitY, 18 Mar 2026" },
+  { id: "hyderabad", name: "Hyderabad", region: "Telangana", kind: "Data centre market", lat: 17.385, lon: 78.487, note: "Major data-centre market identified in the Government of India release.", basis: "PIB / MeitY, 18 Mar 2026" },
+  { id: "kolkata", name: "Kolkata", region: "West Bengal", kind: "Data centre market", lat: 22.572, lon: 88.364, note: "Listed among other Indian data-centre markets in the Government of India release.", basis: "PIB / MeitY, 18 Mar 2026" },
   { id: "pune", name: "Pune", region: "Maharashtra", kind: "Backbone / data-centre market", lat: 18.520, lon: 73.856, note: "Illustrative domestic network hub for the model; not a claim about a specific fibre route.", basis: "Geographic hub used in this model" },
-  { id: "bhopal", name: "Bhopal", region: "Madhya Pradesh", kind: "Internet exchange", lat: 23.259, lon: 77.412, note: "NIXI exchange location listed in a Parliamentary annexure.", basis: "NIXI / Parliament annexure" },
-  { id: "indore", name: "Indore", region: "Madhya Pradesh", kind: "Internet exchange", lat: 22.720, lon: 75.858, note: "NIXI exchange location listed in a Parliamentary annexure.", basis: "NIXI / Parliament annexure" },
-  { id: "ahmedabad", name: "Ahmedabad", region: "Gujarat", kind: "Internet exchange", lat: 23.023, lon: 72.571, note: "NIXI exchange location listed in a Parliamentary annexure.", basis: "NIXI / Parliament annexure" },
-  { id: "jaipur", name: "Jaipur", region: "Rajasthan", kind: "Internet exchange", lat: 26.912, lon: 75.787, note: "NIXI exchange location listed in a Parliamentary annexure.", basis: "NIXI / Parliament annexure" },
+  { id: "bhopal", name: "Bhopal", region: "Madhya Pradesh", kind: "Regional network context", lat: 23.259, lon: 77.412, note: "A regional city point used to illustrate how national backbone corridors can extend inland. No facility is pinned here.", basis: "City-level model point" },
+  { id: "indore", name: "Indore", region: "Madhya Pradesh", kind: "Regional network context", lat: 22.720, lon: 75.858, note: "A regional city point used to illustrate inland connectivity. No facility is pinned here.", basis: "City-level model point" },
+  { id: "ahmedabad", name: "Ahmedabad", region: "Gujarat", kind: "Regional network context", lat: 23.023, lon: 72.571, note: "A regional city point used to illustrate a western inland backbone corridor. No facility is pinned here.", basis: "City-level model point" },
+  { id: "jaipur", name: "Jaipur", region: "Rajasthan", kind: "Regional network context", lat: 26.912, lon: 75.787, note: "A regional city point used to illustrate a northwest inland backbone corridor. No facility is pinned here.", basis: "City-level model point" },
   { id: "singapore", name: "Singapore", region: "Southeast Asia", kind: "Global interconnection gateway", lat: 1.352, lon: 103.820, note: "Regional subsea cable and internet interconnection hub. The line shown is an illustrative corridor.", basis: "Regional gateway context" },
   { id: "fujairah", name: "Fujairah / UAE", region: "Middle East", kind: "Global interconnection gateway", lat: 25.128, lon: 56.326, note: "Regional gateway location used to illustrate westbound connectivity; not a mapped cable route.", basis: "Regional gateway context" },
   { id: "marseille", name: "Marseille", region: "Europe", kind: "Global interconnection gateway", lat: 43.296, lon: 5.370, note: "European Mediterranean interconnection gateway used for route context.", basis: "Regional gateway context" },
@@ -67,7 +67,7 @@ export default function NetworkIntelligence() {
   }), [scope, showLanding]);
 
   const visibleIds = new Set(visibleNodes.map((n) => n.id));
-  const visibleLinks = LINKS.filter(([a,b,,kind]) => visibleIds.has(a) && visibleIds.has(b) && (scope === "all" || scope === kind));
+  const visibleLinks = LINKS.filter(([a,b,,kind]) => visibleIds.has(a) && visibleIds.has(b) && (scope === "all" || (scope === "india" && kind === "domestic") || (scope === "global" && kind === "global")));
   const activeNode = NODES.find((n) => n.id === selected) || NODES[0];
   const isIndiaNode = ["mumbai","chennai","kochi","tuticorin","thiruvananthapuram","delhi","bengaluru","hyderabad","kolkata","pune","bhopal","indore","ahmedabad","jaipur"].includes(activeNode.id);
   const center = scope === "india" ? [21, 79] : scope === "global" ? [20, 55] : [19, 62];
@@ -155,7 +155,7 @@ export default function NetworkIntelligence() {
         </div>
         <div className="network-source-links">
           <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241783&lang=1&reg=3" target="_blank" rel="noreferrer">MeitY / PIB — data centres and cable systems (18 Mar 2026) ↗</a>
-          <a href="https://sansad.in/getFile/annex/258/AU404.pdf?source=pqars" target="_blank" rel="noreferrer">Parliament — NIXI exchange locations ↗</a>
+          <a href="https://www.cms.trai.gov.in/sites/default/files/2024-09/Recommendations_18112022.pdf" target="_blank" rel="noreferrer">TRAI — NIXI node context (2022) ↗</a>
           <a href="https://cms.trai.gov.in/sites/default/files/2024-09/Recommendations_18112022.pdf" target="_blank" rel="noreferrer">TRAI — submarine cable landing context ↗</a>
         </div>
       </div>
