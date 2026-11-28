@@ -8,7 +8,7 @@ const FEATURES = [
 ];
 const STEPS = ["Select a scenario", "Run the simulation", "Understand the impact", "Plan the response"];
 
-export default function Home({ onLaunch, onIncidents }) {
+export default function Home({ onLaunch, onIncidents, onNetwork }) {
   return (
     <div className="home-content">
       <section className="hero-panel">
@@ -19,6 +19,7 @@ export default function Home({ onLaunch, onIncidents }) {
           <p className="hero-description">Explore how disruptions propagate across critical digital infrastructure. Simulate failures, measure resilience and build a clearer recovery strategy.</p>
           <div className="hero-actions">
             <button className="btn-primary" onClick={onLaunch}>Open simulator <span aria-hidden="true">↗</span></button>
+            <button className="btn-secondary" onClick={onNetwork}>Explore network map <span aria-hidden="true">◎</span></button>
             <button className="btn-secondary" onClick={onIncidents}>Explore incident library <span aria-hidden="true">→</span></button>
           </div>
           <div className="hero-footnote"><span className="status-dot" /> Scenario-driven analysis <span className="footnote-separator">/</span> Explainable results</div>
