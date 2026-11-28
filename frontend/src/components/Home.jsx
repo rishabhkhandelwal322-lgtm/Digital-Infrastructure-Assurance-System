@@ -1,57 +1,52 @@
 const FEATURES = [
-  ["Failure simulation", "Cut cables, knock out hubs, or trigger regional disasters and cyberattacks on a global network graph."],
-  ["Impact mapping", "Instantly see which regions, hubs and users lose connectivity."],
-  ["Alternative routes", "NetworkX finds the best surviving paths, with latency and congestion estimates."],
-  ["Threat scoring", "Explainable 0-100 score built from capacity, users, traffic, latency and congestion."],
-  ["Recovery playbook", "Prioritised, plain-language recommended actions for responders."],
-  ["Resilience lab", "Monte Carlo stress tests and hub criticality ranking reveal weak points before something breaks."],
-  ["Real incident replays", "11 researched outages (2006-2025) with sources, replayed on the model with repair-time estimates."],
-  ["Exportable reports", "Download a Markdown incident report for any simulation to share with responders."],
+  { n: "01", title: "Failure simulation", text: "Model cable cuts, hub outages, regional disasters and cyber incidents against the infrastructure graph.", tag: "SCENARIO ENGINE" },
+  { n: "02", title: "Impact intelligence", text: "Trace affected regions, disconnected nodes, disrupted capacity and impacted user populations.", tag: "IMPACT ANALYSIS" },
+  { n: "03", title: "Route resilience", text: "Inspect surviving paths, rerouted traffic, latency changes and links operating under pressure.", tag: "NETWORK PATHS" },
+  { n: "04", title: "Threat assessment", text: "Understand a transparent 0–100 risk score with factor-level contributions and regional context.", tag: "RISK SCORING" },
+  { n: "05", title: "Recovery playbooks", text: "Turn simulation outcomes into prioritised response actions and estimated restoration phases.", tag: "RESPONSE PLANNING" },
+  { n: "06", title: "Resilience research", text: "Stress-test the graph, rank critical hubs and compare scenarios to uncover structural weak points.", tag: "MONTE CARLO LAB" },
 ];
-const STEPS = ["Choose a crisis scenario", "Simulate the failure", "Review impact & new routes", "Act on recommendations"];
+const STEPS = ["Select a scenario", "Run the simulation", "Understand the impact", "Plan the response"];
 
 export default function Home({ onLaunch, onIncidents }) {
   return (
-    <main>
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,.18),transparent_60%)]" />
-        <div className="relative mx-auto max-w-5xl px-4 py-24 text-center">
-          <p className="mb-4 inline-block rounded-full border border-accent/40 px-3 py-1 text-xs text-accent">AI-powered resilience prototype</p>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">What happens when the internet's backbone breaks?</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-400">
-            DIA simulates failures in global digital infrastructure, finds affected regions, reroutes traffic,
-            scores the threat and recommends recovery actions.
-          </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <button onClick={onLaunch} className="rounded-lg bg-accent px-6 py-3 font-semibold text-ink hover:brightness-110">Launch dashboard</button>
-            <button onClick={onIncidents} className="rounded-lg border border-line px-6 py-3 font-medium text-slate-300 hover:bg-panel">Explore real incidents</button>
+    <div className="home-content">
+      <section className="hero-panel">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-copy">
+          <div className="hero-kicker"><span className="kicker-line" /> DIGITAL INFRASTRUCTURE · RESILIENCE PLATFORM</div>
+          <h2>See the failure.<br /><span>Understand the impact.</span></h2>
+          <p className="hero-description">Explore how disruptions propagate across critical digital infrastructure. Simulate failures, measure resilience and build a clearer recovery strategy.</p>
+          <div className="hero-actions">
+            <button className="btn-primary" onClick={onLaunch}>Open simulator <span aria-hidden="true">↗</span></button>
+            <button className="btn-secondary" onClick={onIncidents}>Explore incident library <span aria-hidden="true">→</span></button>
           </div>
+          <div className="hero-footnote"><span className="status-dot" /> Scenario-driven analysis <span className="footnote-separator">/</span> Explainable results</div>
+        </div>
+        <div className="hero-visual" aria-label="Illustration of connected infrastructure nodes">
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
+          <div className="network-core"><span>DIA</span><small>NETWORK GRAPH</small></div>
+          <i className="node node-a" /><i className="node node-b" /><i className="node node-c" /><i className="node node-d" /><i className="node node-e" />
+          <span className="visual-label label-a">CORE / 01</span><span className="visual-label label-b">EDGE / 04</span>
+        </div>
+        <div className="hero-index">01 <span>/ 04</span></div>
+      </section>
+
+      <section className="section-block">
+        <div className="section-heading"><div><p className="eyebrow">PLATFORM CAPABILITIES</p><h2>From disruption to informed decisions.</h2></div><p>One workspace to investigate failure scenarios and understand network resilience.</p></div>
+        <div className="feature-grid">
+          {FEATURES.map((f) => <article className="feature-card" key={f.n}>
+            <div className="feature-top"><span>{f.n}</span><span className="feature-arrow">↗</span></div>
+            <h3>{f.title}</h3><p>{f.text}</p><div className="feature-tag">{f.tag}</div>
+          </article>)}
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="mb-8 text-center text-2xl font-bold text-white">Capabilities</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(([t, d]) => (
-            <div key={t} className="rounded-xl border border-line bg-panel p-5">
-              <h3 className="font-semibold text-white">{t}</h3><p className="mt-2 text-sm text-slate-400">{d}</p>
-            </div>
-          ))}
-        </div>
+
+      <section className="workflow-panel">
+        <div><p className="eyebrow">A CLEAR WORKFLOW</p><h2>Investigate in four steps.</h2><p className="workflow-copy">Move from a defined failure scenario to evidence-led recovery planning.</p></div>
+        <ol className="workflow-steps">{STEPS.map((s, i) => <li key={s}><span>0{i + 1}</span><strong>{s}</strong></li>)}</ol>
       </section>
-      <section id="how" className="mx-auto max-w-5xl px-4 pb-20">
-        <h2 className="mb-8 text-center text-2xl font-bold text-white">How it works</h2>
-        <ol className="grid gap-4 sm:grid-cols-4">
-          {STEPS.map((s, i) => (
-            <li key={s} className="rounded-xl border border-line bg-panel p-5 text-center">
-              <div className="mx-auto mb-3 grid h-9 w-9 place-items-center rounded-full bg-accent/20 font-bold text-accent">{i + 1}</div>
-              <p className="text-sm text-slate-300">{s}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-8 text-center text-sm text-slate-500">
-          Prototype note: all capacities, cables and user counts are illustrative - we do not claim to monitor live global infrastructure.
-        </p>
-      </section>
-    </main>
+      <div className="data-note"><span>ⓘ</span><p><strong>Model transparency</strong> — Infrastructure capacities, links and user counts are illustrative model data. Historical incident summaries are researched separately; replay results are analogies on the model, not measurements of the real-world event.</p></div>
+    </div>
   );
 }

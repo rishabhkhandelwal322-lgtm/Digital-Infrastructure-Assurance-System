@@ -5,21 +5,42 @@ import Dashboard from "./components/Dashboard.jsx";
 import Incidents from "./components/Incidents.jsx";
 import Lab from "./components/Lab.jsx";
 
+const PAGE_META = {
+  home: { eyebrow: "COMMAND CENTER", title: "Infrastructure assurance" },
+  dashboard: { eyebrow: "LIVE WORKSPACE", title: "Network simulator" },
+  incidents: { eyebrow: "INTELLIGENCE LIBRARY", title: "Incident intelligence" },
+  lab: { eyebrow: "RESILIENCE ENGINEERING", title: "Resilience laboratory" },
+};
+
 export default function App() {
   const [view, setView] = useState("home");
-  const [injected, setInjected] = useState(null); // a replay result sent from the Incidents page
+  const [injected, setInjected] = useState(null);
 
-  const openInDashboard = (result) => { setInjected({ result, at: Date.now() }); setView("dashboard"); window.scrollTo(0, 0); };
+  const openInDashboard = (result) => {
+    setInjected({ result, at: Date.now() });
+    setView("dashboard");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <div className="min-h-screen">
+    <div className="app-shell min-h-screen">
       <Navbar view={view} setView={setView} />
-      {view === "home" && <Home onLaunch={() => setView("dashboard")} onIncidents={() => setView("incidents")} />}
-      {view === "dashboard" && <Dashboard injected={injected} />}
-      {view === "incidents" && <Incidents onReplay={openInDashboard} />}
-      {view === "lab" && <Lab />}
-      <footer className="border-t border-line py-6 text-center text-xs text-slate-500">
-        DIA prototype · network data is illustrative, not live monitoring · historical incidents are real and cited.
+      <main className="page-frame">
+        <div className="page-heading">
+          <div>
+            <p className="eyebrow">{PAGE_META[view].eyebrow}</p>
+            <h1>{PAGE_META[view].title}</h1>
+          </div>
+          <div className="environment-pill"><span className="status-dot" /> Prototype environment</div>
+        </div>
+        {view === "home" && <Home onLaunch={() => setView("dashboard")} onIncidents={() => setView("incidents")} />}
+        {view === "dashboard" && <Dashboard injected={injected} />}
+        {view === "incidents" && <Incidents onReplay={openInDashboard} />}
+        {view === "lab" && <Lab />}
+      </main>
+      <footer className="app-footer">
+        <span><strong>DIA</strong> · Digital Infrastructure Assurance</span>
+        <span>Illustrative network model · Not live global monitoring</span>
       </footer>
     </div>
   );
