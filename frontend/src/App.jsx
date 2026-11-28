@@ -4,10 +4,12 @@ import Home from "./components/Home.jsx";
 import Dashboard from "./components/Dashboard.jsx";
 import Incidents from "./components/Incidents.jsx";
 import Lab from "./components/Lab.jsx";
+import NetworkIntelligence from "./components/NetworkIntelligence.jsx";
 
 const PAGE_META = {
   home: { eyebrow: "COMMAND CENTER", title: "Infrastructure assurance" },
   dashboard: { eyebrow: "LIVE WORKSPACE", title: "Network simulator" },
+  network: { eyebrow: "NETWORK INTELLIGENCE", title: "Domestic & global connectivity" },
   incidents: { eyebrow: "INTELLIGENCE LIBRARY", title: "Incident intelligence" },
   lab: { eyebrow: "RESILIENCE ENGINEERING", title: "Resilience laboratory" },
 };
@@ -35,6 +37,7 @@ export default function App() {
         </div>
         {view === "home" && <Home onLaunch={() => setView("dashboard")} onIncidents={() => setView("incidents")} />}
         {view === "dashboard" && <Dashboard injected={injected} />}
+        {view === "network" && <NetworkIntelligence />}
         {view === "incidents" && <Incidents onReplay={openInDashboard} />}
         {view === "lab" && <Lab />}
       </main>
