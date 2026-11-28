@@ -1,6 +1,7 @@
 const ITEMS = [
   ["home", "Overview", "⌂"],
   ["dashboard", "Simulator", "⌁"],
+  ["network", "Network map", "◎"],
   ["incidents", "Incidents", "◷"],
   ["lab", "Resilience lab", "⌘"],
 ];
