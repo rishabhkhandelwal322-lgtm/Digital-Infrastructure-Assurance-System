@@ -3,15 +3,15 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{font-family:'DM Sans',Inter,system-ui,sans-serif;color:#dbe5f3;background:#080e19;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:'DM Sans',Inter,system-ui,sans-serif;color:#dbe5f3;background:#09090b;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(22,72,104,.22),transparent 48%),#080e19}
+body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(22,72,104,.22),transparent 48%),#09090b}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #5bc7ed;outline-offset:3px}
 ::selection{background:rgba(56,189,248,.28);color:#fff}
-.leaflet-container{background:#0b1220;border-radius:14px}
-.leaflet-tooltip{background:#111a2e;color:#e2e8f0;border:1px solid #1f2b45}
+.leaflet-container{background:#09090b;border-radius:14px}
+.leaflet-tooltip{background:#18181b;color:#e2e8f0;border:1px solid #303036}
 @keyframes pulseRing{0%{opacity:.9}100%{opacity:.2}}
 .failed-line{animation:pulseRing 1s ease-in-out infinite alternate}
 
