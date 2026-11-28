@@ -35,7 +35,7 @@ export default function App() {
           </div>
           <div className="environment-pill"><span className="status-dot" /> Prototype environment</div>
         </div>
-        {view === "home" && <Home onLaunch={() => setView("dashboard")} onIncidents={() => setView("incidents")} />}
+        {view === "home" && <Home onLaunch={() => setView("dashboard")} onNetwork={() => setView("network")} onIncidents={() => setView("incidents")} />}
         {view === "dashboard" && <Dashboard injected={injected} />}
         {view === "network" && <NetworkIntelligence />}
         {view === "incidents" && <Incidents onReplay={openInDashboard} />}
