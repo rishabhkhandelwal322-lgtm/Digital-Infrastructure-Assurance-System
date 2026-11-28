@@ -4,11 +4,13 @@ const FEATURES = [
   ["Alternative routes", "NetworkX finds the best surviving paths, with latency and congestion estimates."],
   ["Threat scoring", "Explainable 0-100 score built from capacity, users, traffic, latency and congestion."],
   ["Recovery playbook", "Prioritised, plain-language recommended actions for responders."],
-  ["Resilience baseline", "Find structural weak points before something breaks."],
+  ["Resilience lab", "Monte Carlo stress tests and hub criticality ranking reveal weak points before something breaks."],
+  ["Real incident replays", "11 researched outages (2006-2025) with sources, replayed on the model with repair-time estimates."],
+  ["Exportable reports", "Download a Markdown incident report for any simulation to share with responders."],
 ];
 const STEPS = ["Choose a crisis scenario", "Simulate the failure", "Review impact & new routes", "Act on recommendations"];
 
-export default function Home({ onLaunch }) {
+export default function Home({ onLaunch, onIncidents }) {
   return (
     <main>
       <section className="relative overflow-hidden border-b border-line">
@@ -22,7 +24,7 @@ export default function Home({ onLaunch }) {
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <button onClick={onLaunch} className="rounded-lg bg-accent px-6 py-3 font-semibold text-ink hover:brightness-110">Launch dashboard</button>
-            <a href="#how" className="rounded-lg border border-line px-6 py-3 font-medium text-slate-300 hover:bg-panel">How it works</a>
+            <button onClick={onIncidents} className="rounded-lg border border-line px-6 py-3 font-medium text-slate-300 hover:bg-panel">Explore real incidents</button>
           </div>
         </div>
       </section>

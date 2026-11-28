@@ -1,5 +1,5 @@
 export default function RoutesPanel({ result, infra, onShow, shown }) {
-  const name = (id) => infra.nodes.find((n) => n.id === id)?.name.split(" ")[0] || id;
+  const name = (id) => infra.nodes.find((n) => n.id === id)?.name.replace(/ (Hub|IXP|Landing Station|Data Center|Gateway)$/, "") || id;
   const flows = (result?.flows || []).filter((f) => f.status === "rerouted")
     .sort((a, b) => b.demand_tbps - a.demand_tbps).slice(0, 8);
   const lost = (result?.flows || []).filter((f) => f.status === "lost").length;

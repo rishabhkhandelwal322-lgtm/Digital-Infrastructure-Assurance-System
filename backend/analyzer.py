@@ -155,12 +155,15 @@ def summarize(model, sim, threat, regions):
             f"{n_rer} traffic flows re-routed, {n_lost} lost. Regions impacted: {', '.join(affected) or 'none'}.")
 
 
-def analyze(model, request):
+def analyze(model, request, incidents=None):
+    import insights  # local import: insights depends on this module
     sim = model.simulate(request)
     threat = threat_score(model, sim)
     regions = region_analysis(model, sim)
     spec = sim["spec"]
     return dict(
+        recovery_timeline=insights.recovery_timeline(model, sim),
+        historical_analogs=insights.historical_analogs(incidents, sim) if incidents else [],
         scenario=dict(id=spec.get("id"), name=spec.get("name", "Custom scenario"), type=spec.get("type", "custom"),
                       description=spec.get("description", "")),
         summary=summarize(model, sim, threat, regions),

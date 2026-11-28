@@ -12,7 +12,7 @@ export default function Navbar({ view, setView }) {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/20 font-bold text-accent">D</span>
           <span className="font-semibold text-white">DIA <span className="hidden text-slate-400 sm:inline">· Digital Infrastructure Assurance</span></span>
         </button>
-        <nav className="flex gap-1">{tab("home", "Home")}{tab("dashboard", "Dashboard")}</nav>
+        <nav className="flex flex-wrap justify-end gap-1">{tab("home", "Home")}{tab("dashboard", "Simulator")}{tab("incidents", "Incidents")}{tab("lab", "Resilience lab")}</nav>
       </div>
     </header>
   );

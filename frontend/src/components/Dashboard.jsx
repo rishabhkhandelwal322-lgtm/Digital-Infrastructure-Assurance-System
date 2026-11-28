@@ -6,12 +6,14 @@ import Simulator from "./Simulator.jsx";
 import ThreatPanel from "./ThreatPanel.jsx";
 import RoutesPanel from "./RoutesPanel.jsx";
 import Recommendations from "./Recommendations.jsx";
+import RecoveryTimeline from "./RecoveryTimeline.jsx";
 
-export default function Dashboard() {
+export default function Dashboard({ injected }) {
   const [infra, setInfra] = useState(null);
   const [scenarios, setScenarios] = useState([]);
   const [stats, setStats] = useState(null);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(injected?.result || null);
+  const [spec, setSpec] = useState(null);
   const [route, setRoute] = useState(null);
   const [picked, setPicked] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -22,9 +24,10 @@ export default function Dashboard() {
       .then(([i, s, st]) => { setInfra(i); setScenarios(s); setStats(st); })
       .catch((e) => setError(`Cannot reach the DIA backend (${e.message}). Start it with: uvicorn main:app --port 8000`));
   }, []);
+  useEffect(() => { if (injected?.result) { setResult(injected.result); setRoute(null); } }, [injected]);
 
   const run = async (spec) => {
-    setLoading(true); setError(""); setRoute(null);
+    setLoading(true); setError(""); setRoute(null); setSpec(spec);
     try { setResult(await api.simulate(spec)); } catch (e) { setError(e.message); }
     setLoading(false);
   };
@@ -46,6 +49,15 @@ export default function Dashboard() {
           <div className="rounded-xl border border-line bg-panel p-3">
             <InfraMap infra={infra} result={result} highlightRoute={route} selected={picked} onNodeClick={toggleNode} />
           </div>
+          {result?.incident && (
+            <div className="rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm">
+              <p className="text-xs uppercase tracking-wider text-accent">Historical replay · {result.incident.date}</p>
+              <p className="mt-1 font-semibold text-white">{result.incident.title}</p>
+              <p className="mt-1 text-slate-300"><b>What really happened:</b> {result.incident.recovery}</p>
+              <p className="mt-1 text-xs text-slate-400">{result.scenario.description} Numbers below come from DIA's illustrative network, not the real event.</p>
+            </div>
+          )}
+          {result && <RecoveryTimeline result={result} spec={spec} />}
           {result && <div className="grid gap-5 md:grid-cols-2">
             <RoutesPanel result={result} infra={infra} shown={route} onShow={setRoute} />
             <Recommendations recs={result.recommendations} />

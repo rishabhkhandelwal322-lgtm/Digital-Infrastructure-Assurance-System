@@ -24,5 +24,8 @@
 - [ ] Team review of scenario descriptions before the demo
 - [ ] Optional: replace invented capacities with ranges from public sources (e.g. TeleGeography public cable map, Cloudflare Radar, Internet Society Pulse) and cite them
 
+## Real incidents (`backend/incidents.json`)
+Unlike the network, these are **real** and cited. Schema: `id, title, date, category, location{name,lat,lon}, regions[], summary, cause, impact[], recovery, recovery_days (null = not reported), lessons[], sources[{title,url}], replay{type, failed_edges|failed_nodes, note} | null + replay_note`. See `docs/RESEARCH.md`.
+
 ## How to extend
 Edit the `NODES`, `EDGES`, `SCENARIOS` tables in `backend/build_dataset.py`, run `python build_dataset.py`, restart the API. The frontend adapts automatically (no code change).
