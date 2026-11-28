@@ -61,7 +61,7 @@ export default function NetworkIntelligence() {
   const visibleNodes = useMemo(() => NODES.filter((n) => {
     const isIndia = ["mumbai","chennai","kochi","tuticorin","thiruvananthapuram","delhi","bengaluru","hyderabad","kolkata","pune","bhopal","indore","ahmedabad","jaipur"].includes(n.id);
     if (scope === "india" && !isIndia) return false;
-    if (scope === "global" && isIndia) return false;
+    if (scope === "global" && isIndia && !["mumbai","chennai"].includes(n.id)) return false;
     if (!showLanding && n.kind.includes("Cable landing")) return false;
     return true;
   }), [scope, showLanding]);
