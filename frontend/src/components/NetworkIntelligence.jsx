@@ -22,6 +22,16 @@ const NODES = [
   { id: "london", name: "London", region: "Europe", kind: "Global internet exchange", lat: 51.507, lon: -0.128, note: "Major European internet exchange ecosystem.", basis: "Regional gateway context" },
   { id: "mombasa", name: "Mombasa", region: "East Africa", kind: "Global interconnection gateway", lat: -4.043, lon: 39.668, note: "East African subsea connectivity gateway used for route context.", basis: "Regional gateway context" },
   { id: "colombo", name: "Colombo", region: "Sri Lanka", kind: "Regional interconnection gateway", lat: 6.927, lon: 79.862, note: "Nearby regional gateway used for an illustrative southern corridor.", basis: "Regional gateway context" },
+
+  { id: "hongkong", name: "Hong Kong", region: "East Asia", kind: "Global interconnection gateway", lat: 22.319, lon: 114.169, note: "Major Asia-Pacific interconnection and submarine cable hub; corridor shown for regional context.", basis: "Regional gateway context" },
+  { id: "tokyo", name: "Tokyo", region: "East Asia", kind: "Global internet exchange", lat: 35.676, lon: 139.650, note: "Major East Asian internet and cloud interconnection market.", basis: "Regional gateway context" },
+  { id: "frankfurt", name: "Frankfurt", region: "Central Europe", kind: "Global internet exchange", lat: 50.110, lon: 8.682, note: "Major European internet exchange and data-centre market.", basis: "Regional gateway context" },
+  { id: "amsterdam", name: "Amsterdam", region: "Western Europe", kind: "Global internet exchange", lat: 52.368, lon: 4.904, note: "Major European internet exchange ecosystem.", basis: "Regional gateway context" },
+  { id: "newyork", name: "New York", region: "North America", kind: "Global interconnection gateway", lat: 40.713, lon: -74.006, note: "North American connectivity and data-centre market used for global route context.", basis: "Regional gateway context" },
+  { id: "losangeles", name: "Los Angeles", region: "North America", kind: "Global interconnection gateway", lat: 34.052, lon: -118.244, note: "Pacific-facing North American connectivity gateway.", basis: "Regional gateway context" },
+  { id: "saopaulo", name: "São Paulo", region: "South America", kind: "Global interconnection gateway", lat: -23.551, lon: -46.633, note: "Major South American internet and data-centre market.", basis: "Regional gateway context" },
+  { id: "johannesburg", name: "Johannesburg", region: "Southern Africa", kind: "Global interconnection gateway", lat: -26.204, lon: 28.047, note: "Southern African network and data-centre hub.", basis: "Regional gateway context" },
+  { id: "sydney", name: "Sydney", region: "Oceania", kind: "Global interconnection gateway", lat: -33.869, lon: 151.209, note: "Major Oceania connectivity and data-centre market.", basis: "Regional gateway context" },
 ];
 
 const LINKS = [
@@ -36,6 +46,12 @@ const LINKS = [
   ["mumbai","fujairah","Westbound international corridor","global"], ["fujairah","marseille","Middle East–Europe corridor","global"],
   ["marseille","london","European backbone corridor","global"], ["chennai","singapore","Southeast Asia international corridor","global"],
   ["mumbai","mombasa","Western Indian Ocean corridor","global"], ["chennai","colombo","Sri Lanka regional corridor","global"],
+
+  ["singapore","hongkong","Asia-Pacific corridor","global"], ["hongkong","tokyo","East Asia corridor","global"],
+  ["fujairah","frankfurt","Middle East–Central Europe corridor","global"], ["frankfurt","amsterdam","European exchange corridor","global"],
+  ["london","newyork","Transatlantic corridor","global"], ["newyork","losangeles","North American backbone corridor","global"],
+  ["mombasa","johannesburg","East-to-Southern Africa corridor","global"], ["singapore","sydney","Southeast Asia–Oceania corridor","global"],
+  ["mombasa","saopaulo","South Atlantic context corridor","global"],
 ];
 
 const CABLES = [
@@ -70,8 +86,8 @@ export default function NetworkIntelligence() {
   const visibleLinks = LINKS.filter(([a,b,,kind]) => visibleIds.has(a) && visibleIds.has(b) && (scope === "all" || (scope === "india" && kind === "domestic") || (scope === "global" && kind === "global")));
   const activeNode = NODES.find((n) => n.id === selected) || NODES[0];
   const isIndiaNode = ["mumbai","chennai","kochi","tuticorin","thiruvananthapuram","delhi","bengaluru","hyderabad","kolkata","pune","bhopal","indore","ahmedabad","jaipur"].includes(activeNode.id);
-  const center = scope === "india" ? [21, 79] : scope === "global" ? [20, 55] : [19, 62];
-  const zoom = scope === "india" ? 4.3 : scope === "global" ? 2.5 : 2.8;
+  const center = scope === "india" ? [21, 79] : scope === "global" ? [18, 0] : [19, 62];
+  const zoom = scope === "india" ? 4.3 : scope === "global" ? 1.55 : 2.3;
 
   return (
     <section className="network-page">
@@ -83,9 +99,9 @@ export default function NetworkIntelligence() {
 
       <div className="network-metrics">
         <article><span>INDIAN LOCATIONS</span><strong>14</strong><small>Real city coordinates</small></article>
-        <article><span>GLOBAL GATEWAYS</span><strong>6</strong><small>Regional context points</small></article>
+        <article><span>GLOBAL GATEWAYS</span><strong>15</strong><small>Across six world regions</small></article>
         <article><span>DOMESTIC CORRIDORS</span><strong>16</strong><small>Illustrative fibre paths</small></article>
-        <article><span>INTERNATIONAL CORRIDORS</span><strong>6</strong><small>Illustrative connections</small></article>
+        <article><span>INTERNATIONAL CORRIDORS</span><strong>15</strong><small>Illustrative global corridors</small></article>
       </div>
 
       <div className="network-layout">
@@ -98,7 +114,7 @@ export default function NetworkIntelligence() {
             <label className="network-toggle"><input type="checkbox" checked={showLinks} onChange={(e) => setShowLinks(e.target.checked)} /> Routes</label>
             <label className="network-toggle"><input type="checkbox" checked={showLanding} onChange={(e) => setShowLanding(e.target.checked)} /> Landing areas</label>
           </div>
-          <MapContainer key={scope} center={center} zoom={zoom} minZoom={2} maxZoom={7} worldCopyJump className="network-map">
+          <MapContainer key={scope} center={center} zoom={zoom} minZoom={2} maxZoom={7} worldCopyJump className={`network-map ${scope === "global" ? "network-map-global" : ""}`}>
             <TileLayer attribution='&copy; OpenStreetMap &copy; CARTO' url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
             {showLinks && visibleLinks.map(([a,b,label,kind], i) => {
               const start = NODES.find((n) => n.id === a), end = NODES.find((n) => n.id === b);
