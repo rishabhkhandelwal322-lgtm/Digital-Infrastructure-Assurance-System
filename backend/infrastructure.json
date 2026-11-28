@@ -1,0 +1,810 @@
+{
+  "disclaimer": "ILLUSTRATIVE DATA ONLY. Locations are real cities, but capacities, cable names, users served and criticality are invented for a hackathon prototype. Not live infrastructure.",
+  "nodes": [
+    {
+      "id": "nyc",
+      "name": "New York Hub",
+      "type": "hybrid",
+      "region": "North America",
+      "lat": 40.71,
+      "lon": -74.0,
+      "criticality": 5,
+      "users_millions": 150,
+      "satellite_backup": false
+    },
+    {
+      "id": "lax",
+      "name": "Los Angeles Hub",
+      "type": "hybrid",
+      "region": "North America",
+      "lat": 34.05,
+      "lon": -118.24,
+      "criticality": 5,
+      "users_millions": 120,
+      "satellite_backup": false
+    },
+    {
+      "id": "mia",
+      "name": "Miami Landing Station",
+      "type": "landing_station",
+      "region": "North America",
+      "lat": 25.76,
+      "lon": -80.19,
+      "criticality": 4,
+      "users_millions": 60,
+      "satellite_backup": false
+    },
+    {
+      "id": "sjc",
+      "name": "San Jose Data Center",
+      "type": "data_center",
+      "region": "North America",
+      "lat": 37.34,
+      "lon": -121.89,
+      "criticality": 5,
+      "users_millions": 90,
+      "satellite_backup": false
+    },
+    {
+      "id": "sao",
+      "name": "Sao Paulo Hub",
+      "type": "hybrid",
+      "region": "South America",
+      "lat": -23.55,
+      "lon": -46.63,
+      "criticality": 4,
+      "users_millions": 110,
+      "satellite_backup": false
+    },
+    {
+      "id": "scl",
+      "name": "Santiago Landing Station",
+      "type": "landing_station",
+      "region": "South America",
+      "lat": -33.45,
+      "lon": -70.67,
+      "criticality": 2,
+      "users_millions": 25,
+      "satellite_backup": true
+    },
+    {
+      "id": "lon",
+      "name": "London IXP",
+      "type": "ixp",
+      "region": "Europe",
+      "lat": 51.51,
+      "lon": -0.13,
+      "criticality": 5,
+      "users_millions": 140,
+      "satellite_backup": false
+    },
+    {
+      "id": "mrs",
+      "name": "Marseille Landing Station",
+      "type": "landing_station",
+      "region": "Europe",
+      "lat": 43.3,
+      "lon": 5.37,
+      "criticality": 4,
+      "users_millions": 60,
+      "satellite_backup": false
+    },
+    {
+      "id": "fra",
+      "name": "Frankfurt IXP",
+      "type": "ixp",
+      "region": "Europe",
+      "lat": 50.11,
+      "lon": 8.68,
+      "criticality": 5,
+      "users_millions": 130,
+      "satellite_backup": false
+    },
+    {
+      "id": "lis",
+      "name": "Lisbon Landing Station",
+      "type": "landing_station",
+      "region": "Europe",
+      "lat": 38.72,
+      "lon": -9.14,
+      "criticality": 3,
+      "users_millions": 30,
+      "satellite_backup": false
+    },
+    {
+      "id": "ams",
+      "name": "Amsterdam IXP",
+      "type": "ixp",
+      "region": "Europe",
+      "lat": 52.37,
+      "lon": 4.9,
+      "criticality": 4,
+      "users_millions": 90,
+      "satellite_backup": false
+    },
+    {
+      "id": "lag",
+      "name": "Lagos Landing Station",
+      "type": "landing_station",
+      "region": "Africa",
+      "lat": 6.52,
+      "lon": 3.38,
+      "criticality": 3,
+      "users_millions": 90,
+      "satellite_backup": true
+    },
+    {
+      "id": "cpt",
+      "name": "Cape Town Landing Station",
+      "type": "landing_station",
+      "region": "Africa",
+      "lat": -33.92,
+      "lon": 18.42,
+      "criticality": 3,
+      "users_millions": 40,
+      "satellite_backup": true
+    },
+    {
+      "id": "mba",
+      "name": "Mombasa Landing Station",
+      "type": "landing_station",
+      "region": "Africa",
+      "lat": -4.04,
+      "lon": 39.67,
+      "criticality": 3,
+      "users_millions": 45,
+      "satellite_backup": true
+    },
+    {
+      "id": "cai",
+      "name": "Cairo-Alexandria Gateway",
+      "type": "landing_station",
+      "region": "Africa",
+      "lat": 31.2,
+      "lon": 29.92,
+      "criticality": 4,
+      "users_millions": 80,
+      "satellite_backup": false
+    },
+    {
+      "id": "fjr",
+      "name": "Fujairah Landing Station",
+      "type": "landing_station",
+      "region": "Middle East",
+      "lat": 25.12,
+      "lon": 56.33,
+      "criticality": 4,
+      "users_millions": 70,
+      "satellite_backup": false
+    },
+    {
+      "id": "jed",
+      "name": "Jeddah Landing Station",
+      "type": "landing_station",
+      "region": "Middle East",
+      "lat": 21.49,
+      "lon": 39.19,
+      "criticality": 3,
+      "users_millions": 50,
+      "satellite_backup": true
+    },
+    {
+      "id": "bom",
+      "name": "Mumbai Hub",
+      "type": "hybrid",
+      "region": "South Asia",
+      "lat": 19.08,
+      "lon": 72.88,
+      "criticality": 5,
+      "users_millions": 300,
+      "satellite_backup": false
+    },
+    {
+      "id": "maa",
+      "name": "Chennai Landing Station",
+      "type": "landing_station",
+      "region": "South Asia",
+      "lat": 13.08,
+      "lon": 80.27,
+      "criticality": 4,
+      "users_millions": 150,
+      "satellite_backup": false
+    },
+    {
+      "id": "khi",
+      "name": "Karachi Landing Station",
+      "type": "landing_station",
+      "region": "South Asia",
+      "lat": 24.86,
+      "lon": 67.0,
+      "criticality": 3,
+      "users_millions": 90,
+      "satellite_backup": false
+    },
+    {
+      "id": "tyo",
+      "name": "Tokyo IXP",
+      "type": "ixp",
+      "region": "East Asia",
+      "lat": 35.68,
+      "lon": 139.69,
+      "criticality": 5,
+      "users_millions": 140,
+      "satellite_backup": false
+    },
+    {
+      "id": "hkg",
+      "name": "Hong Kong Hub",
+      "type": "hybrid",
+      "region": "East Asia",
+      "lat": 22.32,
+      "lon": 114.17,
+      "criticality": 5,
+      "users_millions": 100,
+      "satellite_backup": false
+    },
+    {
+      "id": "sel",
+      "name": "Seoul IXP",
+      "type": "ixp",
+      "region": "East Asia",
+      "lat": 37.57,
+      "lon": 126.98,
+      "criticality": 3,
+      "users_millions": 70,
+      "satellite_backup": false
+    },
+    {
+      "id": "sha",
+      "name": "Shanghai Hub",
+      "type": "hybrid",
+      "region": "East Asia",
+      "lat": 31.23,
+      "lon": 121.47,
+      "criticality": 5,
+      "users_millions": 250,
+      "satellite_backup": false
+    },
+    {
+      "id": "sin",
+      "name": "Singapore Hub",
+      "type": "hybrid",
+      "region": "Southeast Asia",
+      "lat": 1.35,
+      "lon": 103.82,
+      "criticality": 5,
+      "users_millions": 120,
+      "satellite_backup": false
+    },
+    {
+      "id": "jkt",
+      "name": "Jakarta Landing Station",
+      "type": "landing_station",
+      "region": "Southeast Asia",
+      "lat": -6.21,
+      "lon": 106.85,
+      "criticality": 3,
+      "users_millions": 150,
+      "satellite_backup": false
+    },
+    {
+      "id": "syd",
+      "name": "Sydney Hub",
+      "type": "hybrid",
+      "region": "Oceania",
+      "lat": -33.87,
+      "lon": 151.21,
+      "criticality": 4,
+      "users_millions": 40,
+      "satellite_backup": false
+    },
+    {
+      "id": "per",
+      "name": "Perth Landing Station",
+      "type": "landing_station",
+      "region": "Oceania",
+      "lat": -31.95,
+      "lon": 115.86,
+      "criticality": 2,
+      "users_millions": 15,
+      "satellite_backup": true
+    },
+    {
+      "id": "akl",
+      "name": "Auckland Landing Station",
+      "type": "landing_station",
+      "region": "Oceania",
+      "lat": -36.85,
+      "lon": 174.76,
+      "criticality": 2,
+      "users_millions": 12,
+      "satellite_backup": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "transatlantic-north",
+      "name": "TransAtlantic-North",
+      "source": "nyc",
+      "target": "lon",
+      "kind": "submarine",
+      "capacity_tbps": 100
+    },
+    {
+      "id": "transatlantic-iberia",
+      "name": "TransAtlantic-Iberia",
+      "source": "nyc",
+      "target": "lis",
+      "kind": "submarine",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "americas-south",
+      "name": "Americas-South",
+      "source": "mia",
+      "target": "sao",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "brazil-europe",
+      "name": "Brazil-Europe",
+      "source": "sao",
+      "target": "lis",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "southatlantic-express",
+      "name": "SouthAtlantic-Express",
+      "source": "sao",
+      "target": "lag",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "southatlantic-2",
+      "name": "SouthAtlantic-2",
+      "source": "sao",
+      "target": "cpt",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "westafrica-europe",
+      "name": "WestAfrica-Europe",
+      "source": "lag",
+      "target": "lis",
+      "kind": "submarine",
+      "capacity_tbps": 50
+    },
+    {
+      "id": "westafrica-coast",
+      "name": "WestAfrica-Coast",
+      "source": "lag",
+      "target": "cpt",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "us-east-corridor",
+      "name": "US-East-Corridor",
+      "source": "mia",
+      "target": "nyc",
+      "kind": "terrestrial",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "us-backbone",
+      "name": "US-Backbone",
+      "source": "nyc",
+      "target": "lax",
+      "kind": "terrestrial",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "california-link",
+      "name": "California-Link",
+      "source": "lax",
+      "target": "sjc",
+      "kind": "terrestrial",
+      "capacity_tbps": 100
+    },
+    {
+      "id": "andes-link",
+      "name": "Andes-Link",
+      "source": "scl",
+      "target": "sao",
+      "kind": "terrestrial",
+      "capacity_tbps": 30
+    },
+    {
+      "id": "pacific-andes",
+      "name": "Pacific-Andes",
+      "source": "scl",
+      "target": "lax",
+      "kind": "submarine",
+      "capacity_tbps": 30
+    },
+    {
+      "id": "transpacific-north",
+      "name": "TransPacific-North",
+      "source": "lax",
+      "target": "tyo",
+      "kind": "submarine",
+      "capacity_tbps": 90
+    },
+    {
+      "id": "transpacific-express",
+      "name": "TransPacific-Express",
+      "source": "sjc",
+      "target": "tyo",
+      "kind": "submarine",
+      "capacity_tbps": 90
+    },
+    {
+      "id": "transpacific-south",
+      "name": "TransPacific-South",
+      "source": "sjc",
+      "target": "syd",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "transpacific-hk",
+      "name": "TransPacific-HK",
+      "source": "sjc",
+      "target": "hkg",
+      "kind": "submarine",
+      "capacity_tbps": 70
+    },
+    {
+      "id": "tasman",
+      "name": "Tasman",
+      "source": "akl",
+      "target": "syd",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "pacific-nz",
+      "name": "Pacific-NZ",
+      "source": "akl",
+      "target": "lax",
+      "kind": "submarine",
+      "capacity_tbps": 30
+    },
+    {
+      "id": "eu-core-1",
+      "name": "EU-Core-1",
+      "source": "lon",
+      "target": "fra",
+      "kind": "terrestrial",
+      "capacity_tbps": 100
+    },
+    {
+      "id": "eu-core-2",
+      "name": "EU-Core-2",
+      "source": "lon",
+      "target": "ams",
+      "kind": "terrestrial",
+      "capacity_tbps": 100
+    },
+    {
+      "id": "eu-core-3",
+      "name": "EU-Core-3",
+      "source": "ams",
+      "target": "fra",
+      "kind": "terrestrial",
+      "capacity_tbps": 100
+    },
+    {
+      "id": "eu-south",
+      "name": "EU-South",
+      "source": "fra",
+      "target": "mrs",
+      "kind": "terrestrial",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "iberia-uk",
+      "name": "Iberia-UK",
+      "source": "lis",
+      "target": "lon",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "iberia-med",
+      "name": "Iberia-Med",
+      "source": "lis",
+      "target": "mrs",
+      "kind": "submarine",
+      "capacity_tbps": 50
+    },
+    {
+      "id": "med-east",
+      "name": "Med-East",
+      "source": "mrs",
+      "target": "cai",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "med-india-express",
+      "name": "Med-India-Express",
+      "source": "mrs",
+      "target": "bom",
+      "kind": "submarine",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "redsea-north",
+      "name": "RedSea-North",
+      "source": "cai",
+      "target": "jed",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "redsea-south",
+      "name": "RedSea-South",
+      "source": "jed",
+      "target": "mba",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "levant-gulf-terrestrial",
+      "name": "Levant-Gulf-Terrestrial",
+      "source": "cai",
+      "target": "fjr",
+      "kind": "terrestrial",
+      "capacity_tbps": 50
+    },
+    {
+      "id": "arabia-link",
+      "name": "Arabia-Link",
+      "source": "jed",
+      "target": "fjr",
+      "kind": "terrestrial",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "eastafrica-gulf",
+      "name": "EastAfrica-Gulf",
+      "source": "mba",
+      "target": "fjr",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "eastafrica-south",
+      "name": "EastAfrica-South",
+      "source": "mba",
+      "target": "cpt",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "eastafrica-india",
+      "name": "EastAfrica-India",
+      "source": "mba",
+      "target": "bom",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "gulf-india",
+      "name": "Gulf-India",
+      "source": "fjr",
+      "target": "bom",
+      "kind": "submarine",
+      "capacity_tbps": 70
+    },
+    {
+      "id": "gulf-karachi",
+      "name": "Gulf-Karachi",
+      "source": "fjr",
+      "target": "khi",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "india-pakistan-terrestrial",
+      "name": "India-Pakistan-Terrestrial",
+      "source": "khi",
+      "target": "bom",
+      "kind": "terrestrial",
+      "capacity_tbps": 30
+    },
+    {
+      "id": "india-coast",
+      "name": "India-Coast",
+      "source": "bom",
+      "target": "maa",
+      "kind": "terrestrial",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "india-sea",
+      "name": "India-SEA",
+      "source": "maa",
+      "target": "sin",
+      "kind": "submarine",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "india-sea-2",
+      "name": "India-SEA-2",
+      "source": "bom",
+      "target": "sin",
+      "kind": "submarine",
+      "capacity_tbps": 70
+    },
+    {
+      "id": "sea-local",
+      "name": "SEA-Local",
+      "source": "sin",
+      "target": "jkt",
+      "kind": "submarine",
+      "capacity_tbps": 60
+    },
+    {
+      "id": "sea-eastasia",
+      "name": "SEA-EastAsia",
+      "source": "sin",
+      "target": "hkg",
+      "kind": "submarine",
+      "capacity_tbps": 90
+    },
+    {
+      "id": "indonesia-australia",
+      "name": "Indonesia-Australia",
+      "source": "jkt",
+      "target": "per",
+      "kind": "submarine",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "sea-perth",
+      "name": "SEA-Perth",
+      "source": "sin",
+      "target": "per",
+      "kind": "submarine",
+      "capacity_tbps": 50
+    },
+    {
+      "id": "australia-west-east",
+      "name": "Australia-West-East",
+      "source": "per",
+      "target": "syd",
+      "kind": "terrestrial",
+      "capacity_tbps": 40
+    },
+    {
+      "id": "indian-southern",
+      "name": "Indian-Southern",
+      "source": "cpt",
+      "target": "per",
+      "kind": "submarine",
+      "capacity_tbps": 30
+    },
+    {
+      "id": "eastasia-ring-1",
+      "name": "EastAsia-Ring-1",
+      "source": "hkg",
+      "target": "tyo",
+      "kind": "submarine",
+      "capacity_tbps": 90
+    },
+    {
+      "id": "china-corridor",
+      "name": "China-Corridor",
+      "source": "hkg",
+      "target": "sha",
+      "kind": "terrestrial",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "eastasia-ring-2",
+      "name": "EastAsia-Ring-2",
+      "source": "sha",
+      "target": "tyo",
+      "kind": "submarine",
+      "capacity_tbps": 80
+    },
+    {
+      "id": "yellow-sea",
+      "name": "Yellow-Sea",
+      "source": "sha",
+      "target": "sel",
+      "kind": "submarine",
+      "capacity_tbps": 70
+    },
+    {
+      "id": "japan-korea",
+      "name": "Japan-Korea",
+      "source": "sel",
+      "target": "tyo",
+      "kind": "submarine",
+      "capacity_tbps": 70
+    },
+    {
+      "id": "eurasia-terrestrial",
+      "name": "Eurasia-Terrestrial",
+      "source": "fra",
+      "target": "sha",
+      "kind": "terrestrial",
+      "capacity_tbps": 40
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "red-sea-cut",
+      "name": "Red Sea Corridor Cut",
+      "type": "cable_cut",
+      "description": "Every Suez / Red Sea / Levant link between Europe and the Gulf is severed.",
+      "failed_edges": [
+        "redsea-north",
+        "redsea-south",
+        "med-india-express",
+        "med-east",
+        "levant-gulf-terrestrial"
+      ]
+    },
+    {
+      "id": "pacific-earthquake",
+      "name": "Pacific Earthquake (Japan/Korea)",
+      "type": "natural_disaster",
+      "description": "A major earthquake takes out hubs and cables within 1,300 km of Tokyo.",
+      "center": {
+        "lat": 35.68,
+        "lon": 139.69
+      },
+      "radius_km": 1300
+    },
+    {
+      "id": "atlantic-severance",
+      "name": "Atlantic Cable Severance",
+      "type": "cable_cut",
+      "description": "Three North/Central Atlantic submarine cables fail simultaneously.",
+      "failed_edges": [
+        "transatlantic-north",
+        "transatlantic-iberia",
+        "brazil-europe"
+      ]
+    },
+    {
+      "id": "euro-ixp-cyberattack",
+      "name": "European IXP Cyberattack",
+      "type": "cyberattack",
+      "description": "Coordinated attack knocks out the London, Frankfurt and Amsterdam exchanges.",
+      "failed_nodes": [
+        "lon",
+        "fra",
+        "ams"
+      ]
+    },
+    {
+      "id": "south-asia-blackout",
+      "name": "South Asia Grid Blackout",
+      "type": "power_outage",
+      "description": "Regional power grid failure disables Mumbai, Chennai and Karachi facilities.",
+      "failed_nodes": [
+        "bom",
+        "maa",
+        "khi"
+      ]
+    },
+    {
+      "id": "singapore-hub-failure",
+      "name": "Singapore Hub Failure",
+      "type": "node_outage",
+      "description": "The Singapore hub goes offline (fire / flooding / equipment failure).",
+      "failed_nodes": [
+        "sin"
+      ]
+    }
+  ]
+}

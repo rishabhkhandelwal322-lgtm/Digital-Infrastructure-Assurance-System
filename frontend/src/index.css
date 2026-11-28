@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { font-family: Inter, system-ui, sans-serif; }
+.leaflet-container { background: #0b1220; border-radius: 0.75rem; }
+.leaflet-tooltip { background: #111a2e; color: #e2e8f0; border: 1px solid #1f2b45; }
+@keyframes pulseRing { 0% { opacity: .9 } 100% { opacity: .2 } }
+.failed-line { animation: pulseRing 1s ease-in-out infinite alternate; }
