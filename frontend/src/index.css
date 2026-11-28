@@ -3,15 +3,15 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{font-family:'DM Sans',Inter,system-ui,sans-serif;color:#dbe5f3;background:#080e19;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:'DM Sans',Inter,system-ui,sans-serif;color:#dbe5f3;background:#09090b;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(22,72,104,.22),transparent 48%),#080e19}
+body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(22,72,104,.22),transparent 48%),#09090b}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #5bc7ed;outline-offset:3px}
 ::selection{background:rgba(56,189,248,.28);color:#fff}
-.leaflet-container{background:#0b1220;border-radius:14px}
-.leaflet-tooltip{background:#111a2e;color:#e2e8f0;border:1px solid #1f2b45}
+.leaflet-container{background:#09090b;border-radius:14px}
+.leaflet-tooltip{background:#18181b;color:#e2e8f0;border:1px solid #303036}
 @keyframes pulseRing{0%{opacity:.9}100%{opacity:.2}}
 .failed-line{animation:pulseRing 1s ease-in-out infinite alternate}
 
@@ -86,3 +86,61 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 @media(max-width:900px){.topbar-inner{gap:18px;padding:0 20px}.topbar-meta{display:none}.page-frame{padding:22px 20px 48px}.hero-copy{padding-left:34px}.hero-visual{transform:scale(.86)}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.topbar-inner{min-height:auto;display:block;padding:12px 15px}.brand{margin-bottom:10px}.main-nav{overflow-x:auto;gap:4px;padding-bottom:2px}.nav-link{white-space:nowrap;padding:8px 10px;font-size:11px}.nav-icon{display:none}.page-frame{padding:18px 14px 38px}.page-heading{align-items:flex-start}.page-heading h1{font-size:17px}.environment-pill{font-size:8px;padding:7px}.hero-panel{grid-template-columns:1fr;min-height:0}.hero-copy{padding:35px 23px 15px}.hero-copy h2{font-size:40px}.hero-description{font-size:13px}.hero-visual{min-height:245px;transform:scale(.72);margin:-10px 0}.hero-index{right:15px;bottom:13px}.home-content{gap:38px}.section-heading{display:block}.section-heading>p{margin-top:10px}.section-heading h2,.workflow-panel h2{font-size:21px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0}.feature-card p{min-height:0}.workflow-panel{grid-template-columns:1fr;padding:20px;gap:15px}.workflow-steps{grid-template-columns:1fr}.app-footer{padding:18px 15px;flex-direction:column}.hero-actions{gap:9px}.btn-primary,.btn-secondary{font-size:11px;padding:0 13px}}
+
+
+/* Domestic-to-global network intelligence */
+.network-page{display:grid;gap:18px}
+.network-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:22px}
+.network-intro h2{margin:8px 0 7px;color:#f2f6fb;font:600 clamp(22px,3vw,31px)/1.15 'Space Grotesk';letter-spacing:-.04em}
+.network-intro p:not(.eyebrow){max-width:720px;margin:0;color:#91a2b6;font-size:13px;line-height:1.7}
+.network-demo-tag{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(233,174,84,.22);border-radius:7px;background:rgba(233,174,84,.06);color:#d6b77e;font:9px 'DM Mono';letter-spacing:.09em}
+.network-demo-tag .status-dot{background:#e9ae54;box-shadow:0 0 10px rgba(233,174,84,.4)}
+.network-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.network-metrics article{display:grid;gap:5px;padding:15px 17px;border:1px solid rgba(126,158,187,.14);border-radius:10px;background:linear-gradient(145deg,#141a23,#10151d)}
+.network-metrics article span,.network-side-heading,.network-coordinate span{color:#75869b;font:9px 'DM Mono';letter-spacing:.11em}
+.network-metrics article strong{color:#edf5fc;font:600 26px 'Space Grotesk'}
+.network-metrics article small{color:#7f90a5;font-size:10px}
+.network-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,.85fr);gap:14px;align-items:start}
+.network-map-card,.network-detail,.network-cable-card,.network-sources{border:1px solid rgba(126,158,187,.15);border-radius:12px;background:linear-gradient(145deg,#141a23,#10151d)}
+.network-map-card{overflow:hidden}
+.network-map-toolbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:13px;border-bottom:1px solid rgba(126,158,187,.12)}
+.network-tabs{display:flex;gap:5px;flex:1}
+.network-tabs button{padding:8px 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:#8192a7;font-size:11px;font-weight:600}
+.network-tabs button.selected{border-color:rgba(80,190,229,.28);background:rgba(56,189,248,.1);color:#8cdef7}
+.network-toggle{display:flex;align-items:center;gap:6px;color:#9aabbd;font-size:10px;white-space:nowrap}
+.network-toggle input{accent-color:#56c5e8}
+.network-map{height:570px;width:100%;border-radius:0;background:#0b1119}
+.network-map-legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 15px;border-top:1px solid rgba(126,158,187,.1)}
+.network-map-legend span{display:flex;align-items:center;gap:7px;color:#9aabbd;font-size:10px}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.legend-dot.landing{background:#d8a85c}.legend-dot.hub{background:#39c99a}
+.legend-line{width:17px;height:0;border-top:2px solid;display:inline-block}.legend-line.domestic{border-color:#49b6e8;border-style:dashed}.legend-line.global{border-color:#ad8cf4;border-style:dashed}
+.network-map-disclaimer{margin:0;padding:0 15px 14px;color:#71849a;font-size:10px;line-height:1.55}
+.network-side{display:grid;gap:13px}
+.network-detail,.network-cable-card{padding:17px}
+.network-side-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.network-live-pill{padding:4px 7px;border:1px solid rgba(91,188,232,.2);border-radius:5px;color:#70c9e9;font-size:8px}
+.network-detail h3{margin:17px 0 4px;color:#f1f6fb;font:600 20px 'Space Grotesk'}
+.network-region{margin:0;color:#72c5e4;font-size:10px}
+.network-note{margin:15px 0;color:#9aabbd;font-size:11px;line-height:1.7}
+.network-coordinate{display:grid;gap:5px;padding:11px 0;border-top:1px solid rgba(126,158,187,.1)}
+.network-coordinate strong{color:#d1dce7;font-size:10px;font-weight:500;line-height:1.5}
+.network-status{display:block;margin-top:9px;font:10px 'DM Mono';letter-spacing:.04em}
+.network-cable-row{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid rgba(126,158,187,.1)}
+.network-cable-row:first-of-type{margin-top:7px}
+.network-cable-row:last-of-type{border-bottom:0}
+.network-cable-row strong{color:#dce7f1;font-size:11px}
+.network-cable-row span{color:#9aaabd;font-size:10px}
+.network-cable-row small{color:#d4ae73;font-size:9px}
+.network-cable-card .network-side-heading>span:last-child{color:#69c5e6}
+.network-source-note{margin:9px 0 0;color:#75879b;font-size:9px;line-height:1.55}
+.network-sources{display:grid;grid-template-columns:.65fr 1.35fr;gap:20px;padding:20px}
+.network-sources h3{margin:6px 0 0;color:#e8f0f8;font:600 18px 'Space Grotesk'}
+.network-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.network-source-grid article{padding:12px;border:1px solid rgba(126,158,187,.12);border-radius:8px;background:rgba(6,12,19,.3)}
+.network-source-grid b{color:#cbd9e6;font-size:10px}
+.network-source-grid p{margin:7px 0 0;color:#8294a8;font-size:9px;line-height:1.6}
+.network-source-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid rgba(126,158,187,.1)}
+.network-source-links a{color:#70c8e9;font-size:10px;text-decoration:none}
+.network-source-links a:hover{text-decoration:underline}
+@media(max-width:1000px){.network-layout{grid-template-columns:1fr}.network-side{grid-template-columns:repeat(2,minmax(0,1fr))}.network-sources{grid-template-columns:1fr}.network-source-links{grid-column:auto}}
+@media(max-width:650px){.network-intro{align-items:flex-start;flex-direction:column}.network-demo-tag{font-size:8px}.network-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.network-map-toolbar{gap:9px}.network-tabs{width:100%;flex-basis:100%}.network-tabs button{flex:1;padding:8px 5px;font-size:10px}.network-map{height:430px}.network-side{grid-template-columns:1fr}.network-sources{padding:16px}.network-source-grid{grid-template-columns:1fr}.network-source-links{flex-direction:column}}
