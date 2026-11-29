@@ -60,7 +60,8 @@ export default function InfraMap({ infra, result, highlightRoute, onNodeClick, s
       <MapContainer center={[22, 30]} zoom={2} minZoom={2} worldCopyJump className="h-[520px] w-full">
         <TileLayer
           attribution="&copy; OpenStreetMap &copy; CARTO"
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          className="dia-dark-tiles"
         />
         {infra.edges.map((e) => {
           const a = nodes[e.source], b = nodes[e.target];

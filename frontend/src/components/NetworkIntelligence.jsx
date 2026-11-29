@@ -117,7 +117,8 @@ export default function NetworkIntelligence() {
           <MapContainer key={scope} center={center} zoom={zoom} minZoom={2} maxZoom={7} worldCopyJump className={`network-map ${scope === "global" ? "network-map-global" : ""}`}>
             <TileLayer
               attribution='&copy; OpenStreetMap &copy; CARTO'
-              url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${import.meta.env.VITE_CARTO_API_KEY}`}
+              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+              className="dia-dark-tiles"
            />
             {showLinks && visibleLinks.map(([a,b,label,kind], i) => {
               const start = NODES.find((n) => n.id === a), end = NODES.find((n) => n.id === b);
